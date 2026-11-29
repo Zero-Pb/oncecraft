@@ -24,21 +24,30 @@ can never be taken out of the grid.
 
 ## Configuration
 
-`config/oncecraft-common.toml`:
+`config/oncecraft-common.toml` — split into `[general]` and `[targets]`
+sections with explanatory comments, so it stays easy to edit by hand:
 
-- `targetMods` — mod ids whose items are restricted.
-  Default: `mekanism`, `appliedenergistics2`.
-- `targetItems` — extra item ids restricted from any mod, block or not.
+- `enabled` — master switch.
+- `blockAutoCraft` — when true (default), the autocraft restrictions
+  above are active.
+- `ae2Machines` / `mekanismMachines` — the default per-item target
+  lists: the AE2 / Mekanism machines a base normally needs only one of
+  (ME controller, drive, molecular assembler, metallurgic infuser,
+  enrichment chamber, ...). Machines that are normally built several
+  times — inscribers, chargers, factories, tanks, multiblock parts,
+  decorative blocks — are not on the lists and stay freely craftable.
+- `extraItems` — your own additions: item ids restricted from any mod,
+  block or not.
+- `targetMods` — mod ids whose items are *all* restricted. Empty by
+  default; add a mod id for the broad behaviour.
 - `excludePatterns` — glob patterns (`*` matches anything) over the full
   item id; matching items are never restricted. The defaults exclude all
   cables and Mekanism's transmitters (mechanical pipes, pressurized tubes,
   logistical transporters, thermodynamic conductors, universal cables) and
   Mekanism bins, because those are crafted in stacks.
-- `onlyBlocks` — when true (default), `targetMods` only covers block items,
-  so materials and components from those mods stay freely craftable.
-- `blockAutoCraft` — when true (default), the autocraft restrictions above
-  are active.
-- `enabled` — master switch.
+- `onlyBlocks` — when true (default), `targetMods` only covers block
+  items, so materials and components from those mods stay freely
+  craftable.
 
 ## Commands
 
@@ -58,12 +67,13 @@ MOD です（Minecraft 1.20.1 / Forge）。
   「クラフトできません」というバリアのマーカーが出ます（ツールチップに
   機械名、画面下にもメッセージ）。マーカーは持ち出したり
   Shift+クリックで一括クラフトしたりできません。
-- 対象は config で指定できます。デフォルトは Mekanism と
-  Applied Energistics 2 の機械（ブロック）で、ケーブル類と Mekanism の
-  パイプなどの伝送系、それと Bin は「たくさん作るもの」として除外して
-  あります。材料や部品（ブロックではないアイテム）は対象外です。
+- 対象は config で指定できます。デフォルトは「1台で足りる」Mekanism と
+  Applied Energistics 2 の機械をブロックごとに列挙したリスト方式で、
+  刻印機やチャージャー、工場系やタンク、マルチブロックの構成パーツ
+  みたいな「何台も作るもの」は対象に入っていません。ケーブル類と
+  Mekanism のパイプなどの伝送系、それと Bin も除外してあります。
 - 対象は作業台とインベントリ内の手作業クラフトに加えて、自動クラフトも
-  対象です（v0.2.0から）。ワールド全体の記録を持っていて、一度作られた
+  対象です（v0.1.1から）。ワールド全体の記録を持っていて、一度作られた
   機械は AE2 のパターンプロバイダがパターンを実行しなくなります
   （分子組み立て機向けのクラフトパターンも、機械に送る加工パターンも
   両方）。分子組み立て機が直接作る場合も作れません。自動クラフトで
